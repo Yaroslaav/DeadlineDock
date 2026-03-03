@@ -51,3 +51,30 @@ firebase deploy
 
 ## Notes
 This project deliberately does NOT copy TickTick UI/assets. It’s an original implementation with similar functionality.
+
+
+## Deploy on Netlify
+This project **is a website** (Next.js). Netlify can host it using the official Next.js plugin.
+
+1) Push this folder to GitHub (recommended) or drag-and-drop to Netlify.
+2) Netlify will read `netlify.toml`. If it asks:
+   - Build command: `npm run build`
+   - Publish directory: `.next`
+3) In Netlify → Site configuration → Environment variables, add:
+   - NEXT_PUBLIC_FIREBASE_API_KEY
+   - NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+   - NEXT_PUBLIC_FIREBASE_PROJECT_ID
+   - NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+   - NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+   - NEXT_PUBLIC_FIREBASE_APP_ID
+4) Deploy.
+
+Firebase Auth + Firestore run in the browser, so it works fine on Netlify.
+
+
+## New in this build
+- Responsive mobile layout
+- Folders / categories
+- Tags
+- Inbox filters by folder and tag
+- Organize page for managing folders and tags

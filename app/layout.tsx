@@ -27,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/matrix">Eisenhower Matrix</Link>
               <Link href="/habits">Habits</Link>
               <Link href="/countdown">Countdown</Link>
+              <Link href="/organize">Organize</Link>
             </nav>
 
             <div style={{ marginTop: 14 }}>
@@ -37,7 +38,31 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </aside>
 
-          <main className="main">{children}</main>
+          <main className="main">
+            <div className="mobileTopBar">
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <div className="brandMark" />
+                <div>
+                  <div style={{ fontSize: 14, fontWeight: 700 }}>DeadlineDock</div>
+                  <div className="small">Mobile</div>
+                </div>
+              </div>
+              <div className="mobileAuthCard" style={{ width: 220, maxWidth: "55vw" }}>
+                <AuthGate />
+              </div>
+            </div>
+
+            {children}
+          </main>
+
+          <nav className="mobileBottomNav">
+            <Link href="/inbox">Inbox</Link>
+            <Link href="/calendar">Cal</Link>
+            <Link href="/matrix">Matrix</Link>
+            <Link href="/organize">Tags</Link>
+            <Link href="/habits">Habits</Link>
+            <Link href="/countdown">Timer</Link>
+          </nav>
         </div>
       </body>
     </html>
